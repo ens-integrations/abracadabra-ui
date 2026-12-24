@@ -1,6 +1,6 @@
 // @ts-ignore
 import store from "@/store";
-import { providers } from "ethers";
+import type { providers } from "ethers";
 import type { Address } from "viem";
 import type { Config } from "@wagmi/core";
 // @ts-ignore
@@ -12,7 +12,6 @@ import { filterRpcUrls } from "@/helpers/chains/utils";
 import { fallback, getEnsName, http } from "@wagmi/core";
 import { getAccountHelper } from "@/helpers/walletClienHelper";
 import notification from "@/helpers/notification/notification";
-import { DEFAULT_MAINNET_RPC } from "@/helpers/chains/rpcList";
 import { SANCTIONS_LIST_ADDRESS } from "@/constants/tokensAddress";
 import { getViemConfigById } from "@/helpers/chains/getChainsInfo";
 import { initPublicClient } from "@/helpers/chains/initPublicClient";
@@ -68,9 +67,8 @@ export const getUserEnsName = async (wagmiConfig: Config, address: Address) => {
       chainId: MAINNET_CHAIN_ID,
     });
   } catch (error) {
-    return await new providers.StaticJsonRpcProvider(
-      DEFAULT_MAINNET_RPC
-    ).lookupAddress(address);
+    console.log("getUserEnsName error:", error);
+    return null;
   }
 };
 
